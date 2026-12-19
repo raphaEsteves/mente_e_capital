@@ -1,0 +1,354 @@
+:root {
+  --bg-color: #f3f4f6;
+  --card-bg: #ffffff;
+  --text-main: #111827;
+  --text-muted: #4b5563;
+  --amazon-btn: #ffd814;
+  --amazon-btn-hover: #f7ca00;
+  --amazon-border: #fcd200;
+  --shopee-btn: #ee4d2d;
+  --shopee-btn-hover: #d73211;
+  --border-color: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  padding: 20px 16px 56px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 1.65rem;
+  margin-bottom: 6px;
+}
+
+header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Barra de busca e filtros */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+  align-items: center;
+}
+
+.search-box {
+  width: 100%;
+  max-width: 480px;
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #ffffff;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.filter-btn {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: #111827;
+  color: #ffffff;
+  border-color: #111827;
+}
+
+/* Seções por gênero literário */
+.genre-section {
+  margin-bottom: 40px;
+}
+
+.genre-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.genre-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.carousel-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover {
+  background: #111827;
+  color: #ffffff;
+  border-color: #111827;
+}
+
+/* Slide linear horizontal */
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 4px 2px 12px;
+}
+
+.carousel-track::-webkit-scrollbar {
+  height: 7px;
+}
+
+.carousel-track::-webkit-scrollbar-track {
+  background: #e5e7eb;
+  border-radius: 999px;
+}
+
+.carousel-track::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+  border-radius: 999px;
+}
+
+.card {
+  flex: 0 0 290px;
+  scroll-snap-align: start;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.card-top {
+  display: flex;
+  flex-direction: column;
+}
+
+.tag {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: #e5e7eb;
+  color: #1f2937;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.img-wrapper {
+  width: 100%;
+  height: 216px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  background: #fafafa;
+  border-radius: 6px;
+  padding: 10px;
+  text-decoration: none;
+}
+
+/* Capa minimalista em CSS */
+.book-cover {
+  width: 138px;
+  height: 192px;
+  border-radius: 3px 8px 8px 3px;
+  padding: 14px 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(145deg, #334155, #0f172a);
+  color: #ffffff;
+  text-align: left;
+  box-shadow: -6px 8px 16px rgba(17, 24, 39, 0.22);
+  border-left: 6px solid rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.img-wrapper:hover .book-cover {
+  transform: translateY(-4px);
+  box-shadow: -8px 12px 20px rgba(17, 24, 39, 0.28);
+}
+
+.book-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.82;
+}
+
+.book-title {
+  font-size: 1.02rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.book-author {
+  font-size: 0.7rem;
+  opacity: 0.9;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: 7px;
+}
+
+/* Cores automáticas por gênero (data-category) */
+.genre-section[data-category="psicologia"] .genre-title {
+  color: #1e3a8a;
+}
+
+.card[data-category="psicologia"] .tag {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.card[data-category="psicologia"] .book-cover {
+  background: linear-gradient(145deg, #1e3a8a, #0f172a);
+}
+
+.genre-section[data-category="financas"] .genre-title {
+  color: #065f46;
+}
+
+.card[data-category="financas"] .tag {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.card[data-category="financas"] .book-cover {
+  background: linear-gradient(145deg, #065f46, #022c22);
+}
+
+.genre-section[data-category="biografias"] .genre-title {
+  color: #92400e;
+}
+
+.card[data-category="biografias"] .tag {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.card[data-category="biografias"] .book-cover {
+  background: linear-gradient(145deg, #3f3f46, #18181b);
+  border-top: 3px solid #d97706;
+}
+
+.card h3 {
+  font-size: 1.03rem;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.author {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.description {
+  font-size: 0.88rem;
+  color: #374151;
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
+.card-bottom {
+  margin-top: auto;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 10px 16px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.btn-amazon {
+  background-color: var(--amazon-btn);
+  color: #0f1111;
+  border: 1px solid var(--amazon-border);
+}
+
+.btn-amazon:hover {
+  background-color: var(--amazon-btn-hover);
+}
+
+.btn-shopee {
+  background-color: var(--shopee-btn);
+  color: #ffffff;
+  border: 1px solid var(--shopee-btn);
+}
+
+.btn-shopee:hover {
+  background-color: var(--shopee-btn-hover);
+}
+
+.disclosure {
+  margin-top: 8px;
+  font-size: 0.7rem;
+  color: #6b7280;
+  line-height: 1.3;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .card {
+    flex: 0 0 265px;
+  }
+}
